@@ -36,7 +36,10 @@ resource "azurerm_application_gateway" "appgw" {
 
   backend_address_pool {
     name         = local.backend_address_pool_name
-    ip_addresses = [azurerm_network_interface.nic.private_ip_address]
+    ip_addresses = [
+      azurerm_network_interface.nic.private_ip_address,
+      azurerm_network_interface.nic2.private_ip_address
+    ]
   }
 
   backend_http_settings {
